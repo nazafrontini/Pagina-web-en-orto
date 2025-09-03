@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Herramientas Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <a class="brand" href="#top"><span class="mark">H</span> Herramientas Online</a>
+
+  <!-- Botón de tema -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Modo oscuro">
+    🌙
+  </button>
+</header>
+
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación lateral">
+      <nav class="sidenav">
+        <ul class="nav-root">
+          <!-- Estudiantes -->
+          <li class="group">
+            <button class="group-toggle" aria-expanded="true" aria-controls="grp-estudiantes">📚 Estudiantes</button>
+            <ul id="grp-estudiantes" class="subnav open">
+              <li><a href="#est-generador-horarios">Generador de horarios</a></li>
+              <li><a href="#est-contador-palabras">Contador palabras</a></li>
+              <li><a href="#est-citas">Citas bibliográficas</a></li>
+              <li><a href="#est-promedio">Promedio de notas</a></li>
+            </ul>
+          </li>
+
+          <!-- Fitness -->
+          <li class="group">
+            <button class="group-toggle" aria-expanded="true" aria-controls="grp-fitness">🏋️ Fitness & Salud</button>
+            <ul id="grp-fitness" class="subnav open">
+              <li><a href="#fit-imc">Calculadora de IMC</a></li>
+              <li><a href="#fit-calorias">Calorías diarias</a></li>
+              <li><a href="#fit-macros">Macros</a></li>
+              <li><a href="#fit-hiit">Cronómetro HIIT</a></li>
+            </ul>
+          </li>
+
+          <!-- Entretenimiento -->
+          <li class="group">
+            <button class="group-toggle" aria-expanded="true" aria-controls="grp-entrete">🎮 Entretenimiento / Juegos</button>
+            <ul id="grp-entrete" class="subnav open">
+              <li><a href="#ent-truco">Contador Truco</a></li>
+              <li><a href="#ent-marcador">Marcador de partidos</a></li>
+              <li><a href="#ent-equipos">Equipos aleatorios</a></li>
+              <li><a href="#ent-dados-ruleta">Dados & ruleta</a></li>
+            </ul>
+          </li>
+
+          <!-- Agenda -->
+          <li class="group">
+            <button class="group-toggle" aria-expanded="true" aria-controls="grp-agenda">📅 Agenda & Organización</button>
+            <ul id="grp-agenda" class="subnav open">
+              <li><a href="#ag-horarios">Horarios semanales</a></li>
+              <li><a href="#ag-todo">Lista de tareas</a></li>
+              <li><a href="#ag-pomodoro">Pomodoro</a></li>
+              <li><a href="#ag-diario">Planificador diario</a></li>
+            </ul>
+          </li>
+
+          <!-- Profesionales -->
+          <li class="group">
+            <button class="group-toggle" aria-expanded="true" aria-controls="grp-pro">💼 Profesionales / Productividad</button>
+            <ul id="grp-pro" class="subnav open">
+              <li><a href="#pro-convertidor">Convertidor de archivos</a></li>
+              <li><a href="#pro-facturas">Facturas PDF</a></li>
+              <li><a href="#pro-compresor">Compresor de imágenes</a></li>
+              <li><a href="#pro-qr">Códigos QR</a></li>
+            </ul>
+          </li>
+
+          <!-- Finanzas -->
+          <li class="group">
+            <button class="group-toggle" aria-expanded="true" aria-controls="grp-fin">💸 Finanzas Personales</button>
+            <ul id="grp-fin" class="subnav open">
+              <li><a href="#fin-divisor">Divisor de gastos</a></li>
+              <li><a href="#fin-divisas">Conversor de divisas</a></li>
+              <li><a href="#fin-ahorro">Ahorro mensual</a></li>
+              <li><a href="#fin-intereses">Intereses / préstamos</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="content" id="top">
+      <!-- Estudiantes -->
+      <section id="est-generador-horarios" class="section">
+  <h2>Generador de horarios (Estudiantes)</h2>
+
+  <div class="tool-card" id="sched-app">
+    <!-- Config días y horas -->
+    <div class="sched-config">
+      <div class="row">
+        <div>
+          <label>Desde</label>
+          <input type="time" id="sched-start" value="18:00">
+        </div>
+        <div>
+          <label>Hasta</label>
+          <input type="time" id="sched-end" value="22:00">
+        </div>
+        <div>
+          <label>Intervalo</label>
+          <select id="sched-slot">
+            <option value="60" selected>60 min</option>
+            <option value="45">45 min</option>
+            <option value="30">30 min</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row days">
+        <label>Días</label>
+        <div class="days-list">
+          <label><input type="checkbox" value="0" checked>Lunes</label>
+          <label><input type="checkbox" value="1" checked>Martes</label>
+          <label><input type="checkbox" value="2" checked>Miércoles</label>
+          <label><input type="checkbox" value="3" checked>Jueves</label>
+          <label><input type="checkbox" value="4" checked>Viernes</label>
+          <label><input type="checkbox" value="5">Sábado</label>
+          <label><input type="checkbox" value="6">Domingo</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Materias -->
+    <div class="sched-subjects">
+      <div class="subjects-head">
+        <strong>Materias</strong>
+        <button class="btn btn-sm" id="sched-add">+ Agregar materia</button>
+      </div>
+      <div class="subjects-table" id="sched-list">
+        <!-- fila ejemplo -->
+        <div class="subj-row">
+          <input class="subj-name" type="text" placeholder="Nombre de la materia" value="Algoritmos">
+          <input class="subj-hours" type="number" min="1" step="1" value="4" title="Horas totales">
+          <button class="btn btn-sm btn-ghost subj-del">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acciones -->
+    <div class="toolbar">
+      <div class="actions">
+        <button class="btn" id="sched-generate">Generar horario</button>
+        <button class="btn btn-danger" id="sched-clear">Limpiar</button>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="sched-result" id="sched-result">
+      <p class="muted">Completá los datos y tocá <strong>Generar horario</strong>.</p>
+    </div>
+  </div>
+</section>
+
+      <section id="est-contador-palabras" class="section">
+  <h2>Contador de palabras</h2>
+
+  <div class="tool-card" id="counter-app">
+    <div class="counter-wrap">
+      <textarea id="cnt-text" rows="8" placeholder="Pegá o escribí tu texto acá..."></textarea>
+
+      <div class="counter-controls">
+        <div class="limit">
+          <label>Límite (opcional)</label>
+          <select id="cnt-limit-type">
+            <option value="none" selected>Sin límite</option>
+            <option value="chars">Caracteres</option>
+            <option value="words">Palabras</option>
+          </select>
+          <input id="cnt-limit-value" type="number" min="1" step="1" placeholder="Ej: 200" />
+          <span id="cnt-remaining" class="muted"></span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm" id="cnt-copy">Copiar</button>
+          <button class="btn btn-sm btn-danger" id="cnt-clear">Limpiar</button>
+        </div>
+      </div>
+
+      <div class="counter-stats" id="cnt-stats">
+        <div class="stat"><strong id="cnt-words">0</strong><span>Palabras</span></div>
+        <div class="stat"><strong id="cnt-chars">0</strong><span>Caracteres</span></div>
+        <div class="stat"><strong id="cnt-chars-nospace">0</strong><span>Caracteres (sin espacios)</span></div>
+        <div class="stat"><strong id="cnt-lines">0</strong><span>Líneas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <section id="est-citas" class="section">
+        <h2>Generador de citas (APA/MLA)</h2>
+        <p>Inputs básicos y formateo.</p>
+      </section>
+      <section id="est-promedio" class="section">
+        <h2>Promedio de notas</h2>
+        <p>Inputs de notas + media ponderada.</p>
+      </section>
+
+      <!-- Fitness -->
+      <section id="fit-imc" class="section">
+  <h2>Calculadora de IMC</h2>
+
+  <div class="tool-card" id="bmi-app">
+    <!-- Formulario -->
+    <div class="bmi-form">
+      <div class="bmi-row">
+        <div class="bmi-field">
+          <label for="bmi-units">Unidades</label>
+          <select id="bmi-units">
+            <option value="metric" selected>Métrico (kg / cm)</option>
+            <option value="imperial">Imperial (lb / ft-in)</option>
+          </select>
+        </div>
+
+        <!-- Métrico -->
+        <div class="bmi-field bmi-metric">
+          <label for="bmi-weight-kg">Peso (kg)</label>
+          <input type="number" id="bmi-weight-kg" min="1" step="0.1" placeholder="Ej: 70">
+        </div>
+        <div class="bmi-field bmi-metric">
+          <label for="bmi-height-cm">Altura (cm)</label>
+          <input type="number" id="bmi-height-cm" min="50" step="0.1" placeholder="Ej: 175">
+        </div>
+
+        <!-- Imperial -->
+        <div class="bmi-field bmi-imperial" hidden>
+          <label for="bmi-weight-lb">Peso (lb)</label>
+          <input type="number" id="bmi-weight-lb" min="1" step="0.1" placeholder="Ej: 154">
+        </div>
+        <div class="bmi-field bmi-imperial" hidden>
+          <label>Altura (ft + in)</label>
+          <div class="bmi-inline">
+            <input type="number" id="bmi-height-ft" min="1" step="1" placeholder="ft">
+            <input type="number" id="bmi-height-in" min="0" step="0.1" placeholder="in">
+          </div>
+        </div>
+      </div>
+
+      <div class="bmi-actions">
+        <button class="btn" id="bmi-calc">Calcular</button>
+        <button class="btn btn-danger" id="bmi-reset">Limpiar</button>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="bmi-result" id="bmi-result">
+      <div class="bmi-kpis">
+        <div class="kpi">
+          <span class="kpi-label">IMC</span>
+          <span class="kpi-value" id="bmi-value">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Categoría</span>
+          <span class="kpi-chip" id="bmi-category">—</span>
+        </div>
+      </div>
+
+      <div class="bmi-meter" aria-hidden="true">
+        <div class="bmi-fill" id="bmi-fill"></div>
+        <div class="bmi-scale">
+          <span>&lt;18.5</span><span>25</span><span>30</span><span>40+</span>
+        </div>
+      </div>
+
+      <div class="bmi-notes">
+        <p id="bmi-range" class="muted">Para tu altura, el rango saludable (18.5–24.9) se mostrará acá.</p>
+        <p id="bmi-delta" class="muted"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <section id="fit-calorias" class="section">
+        <h2>Calorías diarias</h2>
+        <p>Mifflin–St Jeor + actividad.</p>
+      </section>
+      <section id="fit-macros" class="section">
+        <h2>Macros</h2>
+        <p>Distribución de proteínas, carbos, grasas.</p>
+      </section>
+      <section id="fit-hiit" class="section">
+        <h2>Cronómetro HIIT</h2>
+        <p>Intervalos de trabajo/descanso.</p>
+      </section>
+
+      <!-- Entretenimiento -->
+      <section id="ent-truco" class="section">
+  <h2>Contador de puntos Truco</h2>
+
+  <div class="tool-card" id="truco-app">
+    <!-- Tablero -->
+    <div class="truco-board">
+      <div class="team">
+        <label for="truco-team-a">Equipo A</label>
+        <input id="truco-team-a" type="text" value="Nosotros" />
+        <div class="points" id="truco-score-a">0</div>
+        <div class="btn-row" data-team="A">
+          <button class="btn btn-sm" data-delta="1">+1</button>
+          <button class="btn btn-sm" data-delta="3">+3</button>
+          <button class="btn btn-sm" data-delta="6">+6</button>
+          <button class="btn btn-sm" data-delta="9">+9</button>
+          <button class="btn btn-sm" data-delta="12">+12</button>
+          <button class="btn btn-sm btn-ghost" data-delta="-1">-1</button>
+        </div>
+      </div>
+
+      <div class="team">
+        <label for="truco-team-b">Equipo B</label>
+        <input id="truco-team-b" type="text" value="Ellos" />
+        <div class="points" id="truco-score-b">0</div>
+        <div class="btn-row" data-team="B">
+          <button class="btn btn-sm" data-delta="1">+1</button>
+          <button class="btn btn-sm" data-delta="3">+3</button>
+          <button class="btn btn-sm" data-delta="6">+6</button>
+          <button class="btn btn-sm" data-delta="9">+9</button>
+          <button class="btn btn-sm" data-delta="12">+12</button>
+          <button class="btn btn-sm btn-ghost" data-delta="-1">-1</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="toolbar">
+      <div class="settings">
+        <label for="truco-target">Objetivo</label>
+        <select id="truco-target">
+          <option value="30" selected>30</option>
+          <option value="15">15</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn" id="truco-undo">Deshacer</button>
+        <button class="btn btn-danger" id="truco-reset">Reiniciar</button>
+      </div>
+    </div>
+
+    <!-- Estado -->
+    <div class="status" id="truco-status" aria-live="polite"></div>
+  </div>
+</section>
+
+      <section id="ent-marcador" class="section">
+        <h2>Marcador de partidos</h2>
+        <p>Goles/puntos con reset.</p>
+      </section>
+      <section id="ent-equipos" class="section">
+        <h2>Equipos aleatorios</h2>
+        <p>Ingresás nombres → reparte en equipos.</p>
+      </section>
+      <section id="ent-dados-ruleta" class="section">
+        <h2>Dados & ruleta</h2>
+        <p>Randomizador simple.</p>
+      </section>
+
+      <!-- Agenda -->
+      <section id="ag-horarios" class="section">
+        <h2>Horarios semanales</h2>
+        <p>Armá tu semana en minutos.</p>
+      </section>
+      <section id="ag-todo" class="section">
+        <h2>Lista de tareas</h2>
+        <p>To-do sin login.</p>
+      </section>
+      <section id="ag-pomodoro" class="section">
+        <h2>Pomodoro</h2>
+        <p>25/5 con alarma.</p>
+      </section>
+      <section id="ag-diario" class="section">
+        <h2>Planificador diario</h2>
+        <p>Bloques por hora.</p>
+      </section>
+
+      <!-- Profesionales -->
+      <section id="pro-convertidor" class="section">
+        <h2>Convertidor de archivos</h2>
+        <p>PNG↔JPG, PDF↔Word (client-side si es simple).</p>
+      </section>
+      <section id="pro-facturas" class="section">
+        <h2>Facturas PDF</h2>
+        <p>Plantilla + export.</p>
+      </section>
+      <section id="pro-compresor" class="section">
+        <h2>Compresor de imágenes</h2>
+        <p>Canvas + calidad.</p>
+      </section>
+      <section id="pro-qr" class="section">
+        <h2>Generador de QR</h2>
+        <p>Entrada de texto/URL → QR.</p>
+      </section>
+
+      <!-- Finanzas -->
+      <section id="fin-divisor" class="section">
+  <h2>Divisor de gastos en grupo</h2>
+
+  <div class="tool-card" id="split-app">
+    <!-- Configuración rápida -->
+    <div class="split-config">
+      <div class="row">
+        <div class="field">
+          <label for="split-currency">Moneda</label>
+          <input id="split-currency" type="text" value="$" maxlength="3" title="Símbolo o abreviatura (p. ej., $, ARS, U$S)">
+        </div>
+        <div class="field">
+          <label for="split-round">Redondeo</label>
+          <select id="split-round" title="Cómo redondear los resultados">
+            <option value="0.01" selected>Centavos (0.01)</option>
+            <option value="0.1">Décimos (0.1)</option>
+            <option value="1">Enteros (1)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Participantes -->
+    <div class="split-people">
+      <div class="head">
+        <strong>Participantes</strong>
+        <button class="btn btn-sm" id="split-add-person">+ Agregar</button>
+      </div>
+      <div id="split-people-list" class="people-list">
+        <!-- Fila ejemplo -->
+        <div class="person-row">
+          <input class="person-name" type="text" placeholder="Nombre" value="Ana">
+          <button class="btn btn-sm btn-ghost person-del" title="Quitar">✕</button>
+        </div>
+        <div class="person-row">
+          <input class="person-name" type="text" placeholder="Nombre" value="Bruno">
+          <button class="btn btn-sm btn-ghost person-del" title="Quitar">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gastos -->
+    <div class="split-expenses">
+      <div class="head">
+        <strong>Gastos</strong>
+        <button class="btn btn-sm" id="split-add-expense">+ Agregar gasto</button>
+      </div>
+      <div id="split-expense-list" class="expense-list">
+        <!-- Filas de gasto (payer, desc, amount) -->
+        <div class="exp-row">
+          <select class="exp-payer"></select>
+          <input class="exp-desc" type="text" placeholder="Descripción (ej: pizza)">
+          <input class="exp-amount" type="text" inputmode="decimal" placeholder="0">
+          <button class="btn btn-sm btn-ghost exp-del" title="Quitar">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acciones -->
+    <div class="toolbar">
+      <div class="actions">
+        <button class="btn" id="split-calc">Calcular</button>
+        <button class="btn btn-danger" id="split-clear">Limpiar</button>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="split-result" id="split-result">
+      <p class="muted">Agregá personas y gastos, y tocá <strong>Calcular</strong>.</p>
+    </div>
+  </div>
+</section>
+
+      <section id="fin-divisas" class="section">
+        <h2>Conversor de divisas</h2>
+        <p>USD/EUR/ARS (tasas fijas o API luego).</p>
+      </section>
+      <section id="fin-ahorro" class="section">
+        <h2>Ahorro mensual</h2>
+        <p>Proyección de objetivos.</p>
+      </section>
+      <section id="fin-intereses" class="section">
+        <h2>Intereses / préstamos</h2>
+        <p>Interés simple/compuesto.</p>
+      </section>
+
+      <footer class="footer">
+        <p>© 2025 Herramientas Online</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
